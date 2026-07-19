@@ -10,6 +10,11 @@ import { InputNode } from './nodes/inputNode';
 import { LLMNode } from './nodes/llmNode';
 import { OutputNode } from './nodes/outputNode';
 import { TextNode } from './nodes/textNode';
+import { MathNode } from './nodes/mathNode';
+import { FilterNode } from './nodes/filterNode';
+import { ApiNode } from './nodes/apiNode';
+import { DelayNode } from './nodes/delayNode';
+import { NoteNode } from './nodes/noteNode';
 
 import 'reactflow/dist/style.css';
 
@@ -20,6 +25,11 @@ const nodeTypes = {
   llm: LLMNode,
   customOutput: OutputNode,
   text: TextNode,
+  math: MathNode,
+  filter: FilterNode,
+  api: ApiNode,
+  delay: DelayNode,
+  note: NoteNode,
 };
 
 const selector = (state) => ({
@@ -90,7 +100,10 @@ export const PipelineUI = () => {
 
     return (
         <>
-        <div ref={reactFlowWrapper} style={{width: '100wv', height: '70vh'}}>
+        <div
+            ref={reactFlowWrapper}
+            className="absolute inset-0 h-full w-full bg-white"
+        >
             <ReactFlow
                 nodes={nodes}
                 edges={edges}
@@ -105,7 +118,7 @@ export const PipelineUI = () => {
                 snapGrid={[gridSize, gridSize]}
                 connectionLineType='smoothstep'
             >
-                <Background color="#aaa" gap={gridSize} />
+                <Background color="#c7cbd8" gap={gridSize} />
                 <Controls />
                 <MiniMap />
             </ReactFlow>

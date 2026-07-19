@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5,9 +9,130 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #f4f5fb;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Node building blocks (hand-written; accent injected via --accent)   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .node-card {
+    @apply min-w-[220px] max-w-[300px] overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-node transition-all duration-150;
+  }
+  .node-card:hover {
+    @apply shadow-node-hover;
+  }
+
+  .node-header {
+    @apply flex items-center gap-2 border-b border-ink/10 px-3 py-2;
+    background: linear-gradient(90deg, var(--accent-soft), transparent);
+  }
+  .node-title {
+    @apply text-[13px] font-bold tracking-wide text-ink;
+  }
+  .node-dot {
+    @apply h-2 w-2 rounded-full;
+    background-color: var(--accent);
+  }
+
+  .node-body {
+    @apply flex flex-col gap-3 px-3 py-3;
+  }
+
+  /* form controls */
+  .node-field {
+    @apply flex flex-col gap-1;
+  }
+  .node-field-label {
+    @apply text-[11px] font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .node-input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] text-ink outline-none transition;
+    @apply focus:border-brand focus:ring-2 focus:ring-brand/25;
+  }
+  textarea.node-input {
+    @apply resize-none leading-snug;
+  }
+  .node-checkbox {
+    @apply flex items-center gap-2 text-[12px] text-ink;
+  }
+  .node-checkbox input {
+    @apply h-4 w-4 accent-brand;
+  }
+
+  /* Text node: let it grow with content (overrides the default card cap) */
+  .node-card.node--text {
+    max-width: none;
+    width: fit-content;
+  }
+  .node-text-mirror {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    visibility: hidden;
+    white-space: pre;
+    font-size: 13px;
+    font-family: inherit;
+    padding: 0;
+  }
+
+  /* Label shown beside a handle (e.g. the {{variable}} name), placed to
+     the left of the node so it never overlaps the field. */
+  .node-handle-label {
+    position: absolute;
+    left: -10px;
+    transform: translate(-100%, -50%);
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(28, 37, 54, 0.1);
+    background: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* toolbar chips */
+  .node-chip {
+    @apply flex h-11 min-w-[84px] cursor-grab select-none items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 shadow-chip transition-all duration-150;
+  }
+  .node-chip:hover {
+    @apply -translate-y-px shadow-chip-hover;
+  }
+  .node-chip:active {
+    @apply cursor-grabbing;
+  }
+}
+
+/* ---- ReactFlow canvas ---- */
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__handle {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #ffffff;
+  background: #6366f1;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35);
+}
+.react-flow__handle:hover {
+  filter: brightness(0.92);
+}
+
+.react-flow__edge-path {
+  stroke: #94a3b8;
+  stroke-width: 2;
+}
+
+.react-flow__controls,
+.react-flow__minimap {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(28, 37, 54, 0.12);
 }
