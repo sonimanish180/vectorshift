@@ -1,0 +1,388 @@
+{
+    "customInput": {
+        "title": "Input",
+        "description": "Collects a named input value.",
+        "handles": [
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "value"
+            }
+        ],
+        "fields": [
+            {
+                "key": "inputName",
+                "label": "Name",
+                "type": "text",
+                "default": "input_"
+            },
+            {
+                "key": "inputType",
+                "label": "Type",
+                "type": "select",
+                "default": "Text",
+                "options": [
+                    {
+                        "value": "Text",
+                        "label": "Text"
+                    },
+                    {
+                        "value": "File",
+                        "label": "File"
+                    }
+                ]
+            }
+        ]
+    },
+    "llm": {
+        "title": "LLM",
+        "description": "Connects prompt and system inputs to a response output.",
+        "handles": [
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "system",
+                "style": {
+                    "top": "33.33%"
+                }
+            },
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "prompt",
+                "style": {
+                    "top": "66.66%"
+                }
+            },
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "response"
+            }
+        ]
+    },
+    "customOutput": {
+        "title": "Output",
+        "description": "Outputs a named result.",
+        "handles": [
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "value"
+            }
+        ],
+        "fields": [
+            {
+                "key": "outputName",
+                "label": "Name",
+                "type": "text",
+                "default": "output_"
+            },
+            {
+                "key": "outputType",
+                "label": "Type",
+                "type": "select",
+                "default": "Text",
+                "options": [
+                    {
+                        "value": "Text",
+                        "label": "Text"
+                    },
+                    {
+                        "value": "Image",
+                        "label": "Image"
+                    }
+                ]
+            }
+        ]
+    },
+    "text": {
+        "title": "Text",
+        "description": "Outputs a text payload. Use {{variable}} to add inputs.",
+        "grow": true,
+        "dynamicHandles": {
+            "sourceField": "text",
+            "type": "target",
+            "position": "Left"
+        },
+        "handles": [
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "output"
+            }
+        ],
+        "fields": [
+            {
+                "key": "text",
+                "label": "Text",
+                "type": "textarea",
+                "autoResize": true,
+                "default": "{{input}}"
+            }
+        ]
+    },
+    "knowledgeBase": {
+        "title": "Knowledge Base",
+        "description": "Retrieves relevant document chunks for a query (RAG).",
+        "handles": [
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "query"
+            },
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "context"
+            }
+        ],
+        "fields": [
+            {
+                "key": "source",
+                "label": "Knowledge Base",
+                "type": "select",
+                "default": "default",
+                "options": [
+                    {
+                        "value": "default",
+                        "label": "Default KB"
+                    },
+                    {
+                        "value": "docs",
+                        "label": "Docs"
+                    }
+                ]
+            },
+            {
+                "key": "topK",
+                "label": "Top K",
+                "type": "number",
+                "default": 5
+            },
+            {
+                "key": "threshold",
+                "label": "Similarity Threshold",
+                "type": "number",
+                "default": 0.7
+            }
+        ]
+    },
+    "webSearch": {
+        "title": "Web Search",
+        "description": "Fetches live results from the web for a query.",
+        "handles": [
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "query"
+            },
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "results"
+            }
+        ],
+        "fields": [
+            {
+                "key": "provider",
+                "label": "Provider",
+                "type": "select",
+                "default": "google",
+                "options": [
+                    {
+                        "value": "google",
+                        "label": "Google"
+                    },
+                    {
+                        "value": "bing",
+                        "label": "Bing"
+                    },
+                    {
+                        "value": "duckduckgo",
+                        "label": "DuckDuckGo"
+                    }
+                ]
+            },
+            {
+                "key": "numResults",
+                "label": "Results",
+                "type": "number",
+                "default": 5
+            }
+        ]
+    },
+    "condition": {
+        "title": "Condition",
+        "description": "Routes input to a true or false branch based on a test.",
+        "handles": [
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "input"
+            },
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "true",
+                "style": {
+                    "top": "33.33%"
+                }
+            },
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "false",
+                "style": {
+                    "top": "66.66%"
+                }
+            }
+        ],
+        "fields": [
+            {
+                "key": "operator",
+                "label": "Operator",
+                "type": "select",
+                "default": "equals",
+                "options": [
+                    {
+                        "value": "equals",
+                        "label": "Equals"
+                    },
+                    {
+                        "value": "contains",
+                        "label": "Contains"
+                    },
+                    {
+                        "value": "greaterThan",
+                        "label": "Greater Than"
+                    },
+                    {
+                        "value": "lessThan",
+                        "label": "Less Than"
+                    }
+                ]
+            },
+            {
+                "key": "value",
+                "label": "Compare Value",
+                "type": "text",
+                "default": ""
+            }
+        ]
+    },
+    "apiRequest": {
+        "title": "API Request",
+        "description": "Calls an external HTTP endpoint and returns the response.",
+        "handles": [
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "body"
+            },
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "response"
+            }
+        ],
+        "fields": [
+            {
+                "key": "method",
+                "label": "Method",
+                "type": "select",
+                "default": "GET",
+                "options": [
+                    {
+                        "value": "GET",
+                        "label": "GET"
+                    },
+                    {
+                        "value": "POST",
+                        "label": "POST"
+                    },
+                    {
+                        "value": "PUT",
+                        "label": "PUT"
+                    },
+                    {
+                        "value": "DELETE",
+                        "label": "DELETE"
+                    }
+                ]
+            },
+            {
+                "key": "url",
+                "label": "URL",
+                "type": "text",
+                "default": "https://api.example.com"
+            },
+            {
+                "key": "headers",
+                "label": "Headers",
+                "type": "textarea",
+                "default": ""
+            }
+        ]
+    },
+    "imageGeneration": {
+        "title": "Image Generation",
+        "description": "Generates an image from a text prompt.",
+        "handles": [
+            {
+                "type": "target",
+                "position": "Left",
+                "id": "prompt"
+            },
+            {
+                "type": "source",
+                "position": "Right",
+                "id": "image"
+            }
+        ],
+        "fields": [
+            {
+                "key": "model",
+                "label": "Model",
+                "type": "select",
+                "default": "dall-e-3",
+                "options": [
+                    {
+                        "value": "dall-e-3",
+                        "label": "DALL·E 3"
+                    },
+                    {
+                        "value": "stable-diffusion",
+                        "label": "Stable Diffusion"
+                    }
+                ]
+            },
+            {
+                "key": "size",
+                "label": "Size",
+                "type": "select",
+                "default": "1024x1024",
+                "options": [
+                    {
+                        "value": "256x256",
+                        "label": "256×256"
+                    },
+                    {
+                        "value": "512x512",
+                        "label": "512×512"
+                    },
+                    {
+                        "value": "1024x1024",
+                        "label": "1024×1024"
+                    }
+                ]
+            },
+            {
+                "key": "style",
+                "label": "Style",
+                "type": "text",
+                "default": ""
+            }
+        ]
+    }
+}

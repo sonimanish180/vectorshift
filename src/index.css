@@ -1,13 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens. Light is the default (:root); .dark overrides them.   */
+/* Tailwind's semantic colors (bg-surface, text-content, ...) read     */
+/* these variables, so the whole UI switches by toggling one class.    */
+/* ------------------------------------------------------------------ */
+:root {
+  --canvas: #eef0f8;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --content: #1c2536;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --brand: #6366f1;
+  --brand-strong: #4f46e5;
+  --dots: #c7cbd8;
+  --shadow: rgba(28, 37, 54, 0.10);
+  --shadow-strong: rgba(28, 37, 54, 0.18);
+}
+
+.dark {
+  --canvas: #0b1120;
+  --surface: #131a2a;
+  --elevated: #1b2436;
+  --content: #e5e9f0;
+  --muted: #94a3b8;
+  --line: #2a3550;
+  --brand: #818cf8;
+  --brand-strong: #6366f1;
+  --dots: #26314c;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --shadow-strong: rgba(0, 0, 0, 0.55);
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--canvas);
+  color: var(--content);
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable component classes (referenced from nodeStyles.js et al.)   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .field-input {
+    @apply w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[13px] text-content outline-none transition;
+    @apply focus:border-brand focus:ring-2 focus:ring-[var(--brand)];
+  }
+  textarea.field-input {
+    @apply resize-none leading-snug;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Hidden mirror used to measure the Text node's natural width. */
+.node-text-mirror {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 0;
+}
+
+/* Label next to a dynamic variable handle, placed left of the node. */
+.node-handle-label {
+  position: absolute;
+  left: -10px;
+  transform: translate(-100%, -50%);
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Hide scrollbar on the toolbar carousel track (still scrollable). */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- ReactFlow canvas + handles (theme-aware) ---- */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__handle {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--surface);
+  background: var(--accent, var(--brand));
+  box-shadow: 0 0 0 1px var(--shadow);
+}
+.react-flow__handle:hover {
+  filter: brightness(1.1);
+}
+.react-flow__edge-path {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.react-flow__controls,
+.react-flow__minimap {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px var(--shadow);
+}
+/* !important: ReactFlow's stylesheet is imported after ours and would
+   otherwise win for equal-specificity selectors. */
+.react-flow__controls-button {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--content) !important;
+}
+.react-flow__controls-button svg {
+  fill: var(--content) !important;
+}
+.react-flow__controls-button:hover {
+  background: var(--elevated) !important;
+}
+.react-flow__minimap {
+  background: var(--surface) !important;
+}
+.react-flow__minimap-mask {
+  fill: var(--canvas) !important;
+  fill-opacity: 0.6;
 }

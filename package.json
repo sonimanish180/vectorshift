@@ -12,6 +12,11 @@
     "reactflow": "^11.8.3",
     "web-vitals": "^2.1.4"
   },
+  "devDependencies": {
+    "autoprefixer": "^10.5.4",
+    "postcss": "^8.5.20",
+    "tailwindcss": "^3.4.19"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
